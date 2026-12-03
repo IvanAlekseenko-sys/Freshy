@@ -1,77 +1,95 @@
-# Freshy - UI Test Automation Framework 🚀
+# Freshy
 
-![Java](https://img.shields.io/badge/Java-17-blue.svg?style=for-the-badge&logo=openjdk)
-![Selenium](https://img.shields.io/badge/Selenium-4-green.svg?style=for-the-badge&logo=selenium)
-![TestNG](https://img.shields.io/badge/TestNG-7.10-orange.svg?style=for-the-badge&logo=testng)
-![Gradle](https://img.shields.io/badge/Gradle-8.8-blue.svg?style=for-the-badge&logo=gradle)
+## Project Overview
 
-A scalable and robust UI Test Automation Framework built with a modern Java-based technology stack. It provides a solid foundation for writing clean, readable, and maintainable automated tests for web applications.
+Freshy is a modular UI test automation framework written in Java using Selenium WebDriver, TestNG, and Gradle. It demonstrates a clean Page Object Model (POM) architecture for testing web application login flows and Selenium exception-handling scenarios against `practicetestautomation.com`, with structured logging, Allure reporting, Dockerized execution, and a GitHub Actions workflow.
 
-## 🛠️ Tech Stack & Key Features
+## Key Features
 
-* **Selenium WebDriver**: For state-of-the-art browser automation.
-* **TestNG**: As a powerful testing framework for test management, execution, and assertions.
-* **Gradle**: For dependency management and building the project using a Gradle Wrapper for consistency.
-* **Page Object Model (POM)**: As the core design pattern for enhancing test maintenance and reducing code duplication.
-* **Detailed Logging**: Integrated **SLF4J + Log4j2** for clear test execution traceability.
-* **Automatic Screenshots**: Utilizes **TestNG Listeners** to automatically capture screenshots on test failure for easier debugging.
-* **Externalized Configuration**: Key parameters (e.g., `baseUrl`) are managed in `.properties` files, allowing for easy switching between environments.
-* **Cross-Platform**: Designed for seamless execution across Windows, macOS, and Linux environments.
+- **Page Object Model (POM):** Separates page locators and interactions (`BasePage`, `LoginPage`, `LoggedInPage`, `ExceptionsPage`) from test logic (`LoginTest`, `ExceptionsTest`).
+- **TestNG Integration:** Structured test suite configuration via `testng.xml` and a custom `TestListener` for lifecycle hooks.
+- **Automatic Failure Screenshots:** Captures screenshots automatically on test failure to simplify debugging.
+- **Structured Logging:** Configured with SLF4J and Log4j2 (`log4j2.xml`) for traceable test execution logs.
+- **Allure Test Reporting:** Integrated with `io.qameta.allure` and `allure-testng` in `build.gradle` for generating interactive HTML test reports.
+- **Externalized Configuration:** Reads target settings such as `baseUrl` via `ConfigReader` from `src/test/resources/test.properties`.
+- **Docker & CI Support:** Includes a `Dockerfile` (OpenJDK 17 + Google Chrome) and a GitHub Actions workflow (`.github/workflows/main-cy.yml`) for repeatable execution.
 
-## 📂 Project Structure
+## Technology Stack
 
-```
+- **Language:** Java 17
+- **Browser Automation:** Selenium WebDriver (`4.33.0`)
+- **Test Framework:** TestNG (`7.11.0`)
+- **Build Tool:** Gradle (with Gradle Wrapper)
+- **Reporting:** Allure (`2.27.0` / `allure-testng 2.29.1`)
+- **Logging:** SLF4J (`2.0.17`) + Log4j2 (`2.24.3`)
+- **Containerization & CI:** Docker, GitHub Actions
+
+## Architecture / Project Structure
+
+```text
 Freshy/
-├── .gradle/
-├── build/
-├── gradle/
+├── .github/workflows/
+│   └── main-cy.yml               # CI workflow configuration
 ├── src/
-│   ├── main/java/          # Page Objects (BasePage, LoginPage, etc.)
+│   ├── main/java/                # Page Objects (BasePage, LoginPage, LoggedInPage, ExceptionsPage)
 │   └── test/
-│       ├── java/           # Test classes (LoginTest, ExceptionsTest, etc.)
-│       └── resources/      # Configuration files (test.properties, log4j2.xml)
-├── .gitignore
-├── build.gradle
-└── gradlew
+│       ├── java/                 # Tests & helpers (BaseTest, ConfigReader, TestListener, LoginTest, ExceptionsTest)
+│       └── resources/            # test.properties, log4j2.xml
+├── Dockerfile                    # Containerized OpenJDK 17 + Google Chrome test runner
+├── build.gradle                  # Gradle dependencies and Allure tasks
+├── testng.xml                    # TestNG suite definition
+└── gradlew / gradlew.bat         # Gradle Wrapper scripts
 ```
 
-## 🚀 Getting Started
+## Installation and Setup
 
 ### Prerequisites
 
-To run this project, you need the following installed on your machine:
-1.  **Java Development Kit (JDK)** version 17 or higher.
-2.  **Google Chrome** browser (latest version).
+- Java Development Kit (JDK) 17 or higher
+- Google Chrome (latest stable version)
+- Optional: Docker (for containerized test execution)
 
-### How to Run Tests
-
-1.  Clone the repository:
-    ```bash
-    git clone <your-repository-url>
-    ```
-2.  Navigate to the project directory:
-    ```bash
-    cd Freshy
-    ```
-3.  (For Linux/macOS only) Make the Gradle Wrapper executable:
-    ```bash
-    chmod +x gradlew
-    ```
-4.  Run all tests using the following command:
-    ```bash
-    # For Windows
-    gradlew test
-
-    # For Linux/macOS
-    ./gradlew test
-    ```
-Tests can also be executed directly from IntelliJ IDEA by right-clicking on a test class or method and selecting 'Run'.
-
-## 📊 Test Reports
-
-This framework is ready to be integrated with the **Allure Framework** to generate rich, interactive test reports. Once Allure is configured, the report can be generated and served with the following command:
+### Running Tests Locally
 
 ```bash
-# This command will work after Allure integration is complete.
+git clone https://github.com/IvanAlekseenko-sys/Freshy.git
+cd Freshy
+
+# Windows
+gradlew.bat test
+
+# Linux / macOS
+chmod +x gradlew
+./gradlew test
+```
+
+### Generating Allure Reports
+
+```bash
+# Windows
+gradlew.bat allureServe
+
+# Linux / macOS
 ./gradlew allureServe
 ```
+
+### Running in Docker
+
+```bash
+docker build -t freshy-tests .
+docker run --rm freshy-tests
+```
+
+## Configuration
+
+Target environment parameters are stored in `src/test/resources/test.properties`:
+
+```properties
+baseUrl=https://practicetestautomation.com
+```
+
+Logging behavior can be adjusted in `src/test/resources/log4j2.xml`.
+
+## Current Status
+
+**Completed.** Built as a personal QA automation portfolio project to practice maintainable Selenium/TestNG architecture, Allure reporting, and Dockerized test runs.
